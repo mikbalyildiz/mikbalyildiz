@@ -172,6 +172,41 @@ def seri_karti(v):
 AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
 
 
+def nokta_etiketleri(nokta, degerler):
+    """Her noktaya küçük bir daire ve değerini yazar.
+
+    GitHub README'de SVG'ler <img> olarak gösterildiği için üstüne gelince açılan
+    baloncuklar çalışmaz; sayılar bu yüzden doğrudan grafiğin üstüne yazılır.
+    Nokta çoksa yalnızca tepe noktaları ve son nokta etiketlenir.
+    """
+    cok = len(nokta) > 45
+    cikti = ""
+    for i, ((x, y), d) in enumerate(zip(nokta, degerler)):
+        onceki = degerler[i - 1] if i > 0 else -1
+        sonraki = degerler[i + 1] if i + 1 < len(degerler) else -1
+        tepe = d >= onceki and d >= sonraki
+        son = i == len(nokta) - 1
+        if d == 0 and not son:
+            continue
+        if cok and not (tepe or son):
+            continue
+        gecikme = 0.4 + 1.8 * i / max(len(nokta) - 1, 1)
+        cikti += (f'<g class="n" style="animation-delay:{gecikme:.2f}s">'
+                  f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{BG}" stroke="{VURGU}" stroke-width="2"/>'
+                  f'<text x="{x:.1f}" y="{y - 9:.1f}" class="nd" text-anchor="middle">{d}</text></g>')
+    return cikti
+
+
+def ozet_metni(parcalar, G):
+    icerik = " · ".join(f'{ad} <tspan class="v">{deger}</tspan>' for ad, deger in parcalar)
+    return f'<text x="{G - 24}" y="34" text-anchor="end" class="o">{icerik}</text>'
+
+
+NOKTA_STIL = (".nd{{font:700 11px 'Segoe UI',Ubuntu,sans-serif;fill:{m}}}"
+              ".o{{font:400 13px 'Segoe UI',Ubuntu,sans-serif;fill:#9fb3bd}}.v{{font-weight:700;fill:{m}}}"
+              ".n{{opacity:0;animation:belir .4s ease-out forwards}}")
+
+
 def katki_grafigi(v):
     """Katkıları kendini çizen bir alan grafiğiyle gösterir (kısa dönemde günlük, uzunda haftalık)."""
     gunler = v["gunler"]
@@ -185,7 +220,7 @@ def katki_grafigi(v):
         haftalar = [(gunler[i]["date"], sum(g["contributionCount"] for g in gunler[i:i + 7]))
                     for i in range(0, len(gunler), 7)]
         gunluk = False
-    G, Y, sol, sag, ust, alt = GENISLIK, 180, 44, 24, 50, 32
+    G, Y, sol, sag, ust, alt = GENISLIK, 190, 44, 24, 66, 32
     en_cok = max((t for _, t in haftalar), default=0) or 1
     adim = (G - sol - sag) / max(len(haftalar) - 1, 1)
     nokta = [(sol + i * adim, Y - alt - (Y - ust - alt) * t / en_cok) for i, (_, t) in enumerate(haftalar)]
@@ -205,19 +240,27 @@ def katki_grafigi(v):
                 if onceki_ay is not None:
                     etiket += f'<text x="{sol + i * adim:.1f}" y="{Y - 14}" class="e" text-anchor="middle">{AYLAR[ay - 1]}</text>'
                 onceki_ay = ay
+    son_gun = v["gunler"][-1] if v["gunler"] else {"date": "2000-01-01", "contributionCount": 0}
+    ozet = ozet_metni([
+        (f'{int(son_gun["date"][8:10])} {AYLAR[int(son_gun["date"][5:7]) - 1]}', f'+{son_gun["contributionCount"]}'),
+        ("Son 7 gün", f'+{sum(g["contributionCount"] for g in v["gunler"][-7:])}'),
+        ("Son 1 yıl", v["yillik"]),
+    ], G)
+    noktalar = nokta_etiketleri(nokta, [t for _, t in haftalar])
+    stil = NOKTA_STIL.format(m=METIN)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{G}" height="{Y}" viewBox="0 0 {G} {Y}">
 <style>.t{{font:600 18px 'Segoe UI',Ubuntu,sans-serif;fill:{BASLIK}}}.e{{font:400 12px 'Segoe UI',Ubuntu,sans-serif;fill:#9fb3bd}}
 .c{{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 2.2s ease-out forwards}}
 .a{{opacity:0;animation:belir 1s ease-out 1.4s forwards}}
-@keyframes ciz{{to{{stroke-dashoffset:0}}}}@keyframes belir{{to{{opacity:1}}}}</style>
+@keyframes ciz{{to{{stroke-dashoffset:0}}}}@keyframes belir{{to{{opacity:1}}}}{stil}</style>
 <defs><linearGradient id="dg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VURGU}" stop-opacity="0.45"/><stop offset="1" stop-color="{VURGU}" stop-opacity="0"/></linearGradient></defs>
 <rect width="{G}" height="{Y}" rx="8" fill="{BG}"/>
 <text x="24" y="34" class="t">Katkı Grafiği · Contributions</text>
+{ozet}
 <line x1="{sol}" y1="{Y - alt}" x2="{G - sag}" y2="{Y - alt}" stroke="#2a4652"/>
-<text x="{sol - 6}" y="{ust + 4}" class="e" text-anchor="end">{en_cok}</text>
-<text x="{sol - 6}" y="{Y - alt + 4}" class="e" text-anchor="end">0</text>
 <polygon class="a" points="{alan}" fill="url(#dg)"/>
 <polyline class="c" pathLength="1" points="{cizgi}" fill="none" stroke="{VURGU}" stroke-width="2.2" stroke-linejoin="round"/>
+{noktalar}
 {etiket}
 </svg>"""
 
@@ -257,34 +300,38 @@ def goruntulenme_grafigi(gecmis):
     toplam = gecmis[tarihler[-1]] if tarihler else 0
     bugun = gunluk[-1][1] if gunluk else 0
     hafta = sum(d for _, d in gunluk[-7:])
-    G, Y, sol, sag, ust, alt = GENISLIK, 150, 44, 24, 50, 30
-    ozet = (f'<text x="{G - 24}" y="34" text-anchor="end" class="o">Son 24 saat <tspan class="v">+{bugun}</tspan>'
-            f' · Bu hafta <tspan class="v">+{hafta}</tspan> · Toplam <tspan class="v">{toplam}</tspan></text>')
-    if len(gunluk) < 2:
+    G, Y, sol, sag, ust, alt = GENISLIK, 160, 44, 24, 64, 30
+    ozet = ozet_metni([("Son 24 saat", f"+{bugun}"), ("Son 7 gün", f"+{hafta}"), ("Toplam", toplam)], G)
+    if not gunluk:
         icerik = (f'<text x="{G / 2}" y="{(ust + Y - alt) / 2 + 6}" text-anchor="middle" class="o">'
                   f'Günlük veri toplanıyor · grafik birkaç gün içinde dolacak</text>')
     else:
         en_cok = max(d for _, d in gunluk) or 1
-        adim = (G - sol - sag) / (len(gunluk) - 1)
+        adim = (G - sol - sag) / max(len(gunluk) - 1, 1)
         nokta = [(sol + i * adim, Y - alt - (Y - ust - alt) * d / en_cok) for i, (_, d) in enumerate(gunluk)]
+        if len(nokta) == 1:  # tek gün: noktayı sağ uca koy
+            nokta = [(G - sag, nokta[0][1])]
         cizgi = " ".join(f"{x:.1f},{y:.1f}" for x, y in nokta)
-        alan = f"{sol},{Y - alt} {cizgi} {nokta[-1][0]:.1f},{Y - alt}"
+        alan = f"{sol},{Y - alt} {cizgi} {nokta[-1][0]:.1f},{Y - alt}" if len(nokta) > 1 else ""
         aralik = max(1, len(gunluk) // 7)
         etiket = "".join(
             f'<text x="{sol + i * adim:.1f}" y="{Y - 10}" class="e" text-anchor="middle">{int(t[8:10])} {AYLAR[int(t[5:7]) - 1]}</text>'
             for i, (t, _) in enumerate(gunluk) if i % aralik == 0 and sol + i * adim < G - sag - 30)
+        if len(gunluk) == 1:
+            t = gunluk[0][0]
+            etiket = (f'<text x="{G - sag}" y="{Y - 10}" class="e" text-anchor="end">{int(t[8:10])} {AYLAR[int(t[5:7]) - 1]}</text>'
+                      f'<text x="{(sol + G - sag) / 2}" y="{(ust + Y - alt) / 2 + 6}" text-anchor="middle" class="o">'
+                      f'Günlük veri toplanıyor · grafik birkaç gün içinde dolacak</text>')
         icerik = f"""<line x1="{sol}" y1="{Y - alt}" x2="{G - sag}" y2="{Y - alt}" stroke="#2a4652"/>
-<text x="{sol - 6}" y="{ust + 4}" class="e" text-anchor="end">{en_cok}</text>
-<text x="{sol - 6}" y="{Y - alt + 4}" class="e" text-anchor="end">0</text>
 <polygon class="a" points="{alan}" fill="url(#vg)"/>
 <polyline class="c" pathLength="1" points="{cizgi}" fill="none" stroke="{VURGU}" stroke-width="2.2" stroke-linejoin="round"/>
+{nokta_etiketleri(nokta, [d for _, d in gunluk])}
 {etiket}"""
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{G}" height="{Y}" viewBox="0 0 {G} {Y}">
 <style>.t{{font:600 18px 'Segoe UI',Ubuntu,sans-serif;fill:{BASLIK}}}.e{{font:400 12px 'Segoe UI',Ubuntu,sans-serif;fill:#9fb3bd}}
-.o{{font:400 13px 'Segoe UI',Ubuntu,sans-serif;fill:#9fb3bd}}.v{{font-weight:700;fill:{METIN}}}
 .c{{stroke-dasharray:1;stroke-dashoffset:1;animation:ciz 2.2s ease-out forwards}}
 .a{{opacity:0;animation:belir 1s ease-out 1.4s forwards}}
-@keyframes ciz{{to{{stroke-dashoffset:0}}}}@keyframes belir{{to{{opacity:1}}}}</style>
+@keyframes ciz{{to{{stroke-dashoffset:0}}}}@keyframes belir{{to{{opacity:1}}}}{NOKTA_STIL.format(m=METIN)}</style>
 <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VURGU}" stop-opacity="0.45"/><stop offset="1" stop-color="{VURGU}" stop-opacity="0"/></linearGradient></defs>
 <rect width="{G}" height="{Y}" rx="8" fill="{BG}"/>
 <text x="24" y="34" class="t">Profil Görüntülenme · Views</text>
