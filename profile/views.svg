@@ -6,10 +6,10 @@
 <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2C9AB7" stop-opacity="0.45"/><stop offset="1" stop-color="#2C9AB7" stop-opacity="0"/></linearGradient></defs>
 <rect width="860" height="160" rx="8" fill="#0f2027"/>
 <text x="24" y="34" class="t">Profil Görüntülenme · Views</text>
-<text x="836" y="34" text-anchor="end" class="o">Son 24 saat <tspan class="v">+15</tspan> · Son 7 gün <tspan class="v">+15</tspan> · Toplam <tspan class="v">528</tspan></text>
+<text x="836" y="34" text-anchor="end" class="o">Son 24 saat <tspan class="v">+5</tspan> · Son 7 gün <tspan class="v">+20</tspan> · Toplam <tspan class="v">533</tspan></text>
 <line x1="44" y1="130" x2="836" y2="130" stroke="#2a4652"/>
-<polygon class="a" points="" fill="url(#vg)"/>
-<polyline class="c" pathLength="1" points="836.0,64.0" fill="none" stroke="#2C9AB7" stroke-width="2.2" stroke-linejoin="round"/>
-<g class="n" style="animation-delay:0.40s"><circle cx="836.0" cy="64.0" r="3.5" fill="#0f2027" stroke="#2C9AB7" stroke-width="2"/><text x="836.0" y="55.0" class="nd" text-anchor="middle">15</text></g>
-<text x="836" y="150" class="e" text-anchor="end">28 Kas</text><text x="440.0" y="103.0" text-anchor="middle" class="o">Günlük veri toplanıyor · grafik birkaç gün içinde dolacak</text>
+<polygon class="a" points="44,130 44.0,64.0 836.0,108.0 836.0,130" fill="url(#vg)"/>
+<polyline class="c" pathLength="1" points="44.0,64.0 836.0,108.0" fill="none" stroke="#2C9AB7" stroke-width="2.2" stroke-linejoin="round"/>
+<g class="n" style="animation-delay:0.40s"><circle cx="44.0" cy="64.0" r="3.5" fill="#0f2027" stroke="#2C9AB7" stroke-width="2"/><text x="44.0" y="55.0" class="nd" text-anchor="middle">15</text></g><g class="n" style="animation-delay:2.20s"><circle cx="836.0" cy="108.0" r="3.5" fill="#0f2027" stroke="#2C9AB7" stroke-width="2"/><text x="836.0" y="99.0" class="nd" text-anchor="middle">5</text></g>
+<text x="44.0" y="150" class="e" text-anchor="middle">28 Kas</text>
 </svg>
