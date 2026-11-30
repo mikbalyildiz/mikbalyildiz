@@ -3,6 +3,6 @@
 <rect width="860" height="102" rx="8" fill="#0f2027"/>
 <text x="24" y="34" class="t">En Çok Kullanılan Diller · Languages</text>
 <clipPath id="c"><rect x="24" y="48" width="812" height="10" rx="5"/></clipPath>
-<g clip-path="url(#c)"><rect x="24.0" y="48" width="610.8" height="10" fill="#00ADD8"/><rect x="634.8" y="48" width="201.2" height="10" fill="#e38c00"/></g>
-<circle cx="30.0" cy="81" r="6" fill="#00ADD8"/><text x="42.0" y="86" class="m">Go <tspan class="y">75.2%</tspan></text><circle cx="233.0" cy="81" r="6" fill="#e38c00"/><text x="245.0" y="86" class="m">TSQL <tspan class="y">24.8%</tspan></text>
+<g clip-path="url(#c)"><rect x="24.0" y="48" width="630.3" height="10" fill="#00ADD8"/><rect x="654.3" y="48" width="181.7" height="10" fill="#e38c00"/></g>
+<circle cx="30.0" cy="81" r="6" fill="#00ADD8"/><text x="42.0" y="86" class="m">Go <tspan class="y">77.6%</tspan></text><circle cx="233.0" cy="81" r="6" fill="#e38c00"/><text x="245.0" y="86" class="m">TSQL <tspan class="y">22.4%</tspan></text>
 </svg>
