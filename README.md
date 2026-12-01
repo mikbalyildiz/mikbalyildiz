@@ -20,6 +20,7 @@
 class MuhammetIkbalYildiz:
     title       = "Öğr. Gör. (Lecturer) @ Bayburt Üniversitesi"
     background  = "Bilgisayar Mühendisi (M.Sc.)"
+    education   = "İnönü Üniversitesi, Bilgisayar Mühendisliği (2016–2019, 3 yılda tamamlandı)"
     research    = ["Veri Madenciliği", "Makine Öğrenmesi", "Yapay Zekâ"]
     focus       = "Türkçe, yeniden kullanılabilir ve atıf yapılabilir açık veri setleri"
     publishing  = "GitHub → Zenodo DOI → ORCID → Google Scholar"
