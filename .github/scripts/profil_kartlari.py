@@ -301,7 +301,7 @@ def goruntulenme_grafigi(gecmis):
     bugun = gunluk[-1][1] if gunluk else 0
     hafta = sum(d for _, d in gunluk[-7:])
     G, Y, sol, sag, ust, alt = GENISLIK, 160, 44, 24, 64, 30
-    ozet = ozet_metni([("Son 24 saat", f"+{bugun}"), ("Son 7 gün", f"+{hafta}"), ("Toplam", toplam)], G)
+    ozet = ozet_metni([("Bugün", f"+{bugun}"), ("Son 7 gün", f"+{hafta}"), ("Toplam", toplam)], G)
     if not gunluk:
         icerik = (f'<text x="{G / 2}" y="{(ust + Y - alt) / 2 + 6}" text-anchor="middle" class="o">'
                   f'Günlük veri toplanıyor · grafik birkaç gün içinde dolacak</text>')

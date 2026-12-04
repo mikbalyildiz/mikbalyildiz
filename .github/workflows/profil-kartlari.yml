@@ -2,7 +2,7 @@ name: Profil kartlarını güncelle
 
 on:
   schedule:
-    - cron: "0 3 * * *"   # her gün 06:00 (TR)
+    - cron: "17 */3 * * *"   # 3 saatte bir (gün içindeki katkılar da yansısın)
   workflow_dispatch:       # Actions sekmesinden elle çalıştırma
   push:
     branches: [main]
