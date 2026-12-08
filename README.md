@@ -4,7 +4,7 @@
 
 <a href="https://github.com/mikbalyildiz"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3000&pause=800&color=2C9AB7&center=true&vCenter=true&width=640&lines=Lecturer+%40+Bayburt+University;Veri+madencili%C4%9Fi+%26+makine+%C3%B6%C4%9Frenmesi;T%C3%BCrk%C3%A7e+a%C3%A7%C4%B1k+veri+setleri+%2B+Zenodo+DOI;Reusable%2C+citable%2C+open-source+research" alt="Typing SVG" /></a>
 
-[![ORCID](https://img.shields.io/badge/ORCID-0009--0005--3608--5098-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0005-3608-5098)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0002--3680--5743-A6CE39?style=for-the-badge&logo=orcid&logoColor=white)](https://orcid.org/0009-0002-3680-5743)
 [![Google Scholar](https://img.shields.io/badge/Google_Scholar-Profil-4285F4?style=for-the-badge&logo=googlescholar&logoColor=white)](https://scholar.google.com/citations?user=2Jm_nT4AAAAJ)
 [![Website](https://img.shields.io/badge/ikbalyildiz.com-Web-0f2027?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ikbalyildiz.com)
 [![Email](https://img.shields.io/badge/E--posta-mikbalyildiz%40bayburt.edu.tr-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mikbalyildiz@bayburt.edu.tr)
