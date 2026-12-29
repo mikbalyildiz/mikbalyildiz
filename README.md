@@ -49,6 +49,38 @@ class MuhammetIkbalYildiz:
 
 ---
 
+### 📚 Kitaplar · *Books*
+
+<table>
+<tr>
+<td valign="top">
+
+#### 🐘 [Yapay Zekâ Çağında PHP: Sıfırdan Güvenli Web Programlama](https://iksadyayinevi.com/book/7206)
+Muhammet İkbal Yıldız · **İksad Yayınevi**, Ankara, Aralık 2026 · 181 sayfa · ISBN 978-625-378-904-6
+
+[![Yayınevi sayfası](https://img.shields.io/badge/İksad_Yayınevi-Kitap_sayfası-2C9AB7)](https://iksadyayinevi.com/book/7206)
+![PHP](https://img.shields.io/badge/PHP-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+
+</td>
+</tr>
+</table>
+
+**Ders kitapları** · *Course textbooks* (Bayburt Üniversitesi'ndeki derslerim için hazırladığım ders materyalleri)
+
+- 🖥️ **Bilgisayarın Anatomisi: Donanımın Temelleri** · Bilgisayar Donanımı dersi
+- 🎨 **Canva ile Grafik Tasarım ve Animasyon: Logodan Kısa Videoya Adım Adım Uygulamalı Rehber** · Grafik ve Animasyon I dersi
+- 🗃️ **Görsel Programlama II: C# ile Veritabanı Uygulamaları** · Görsel Programlama II dersi
+
+---
+
+### 📝 Yayınlar · *Publications*
+
+- **Ailevi Akdeniz Ateşi'nde Kolşisin Tedavisinin Makine Öğrenmesi Analizi** · Bildiri, M. İ. Yıldız ve S. Ceyhan, *Cognitive Models and Artificial Intelligence Conference Proceedings*, 2023 · [DOI: 10.36287/setsci.6.1.017](https://doi.org/10.36287/setsci.6.1.017)
+- **Ailevi Akdeniz Ateşi'nde kolşisin tedavisinin makine öğrenmesi analizi** · Yüksek lisans tezi, Bilecik Şeyh Edebali Üniversitesi, 2024 · [Tez kaydı](https://hdl.handle.net/11552/3426)
+
+---
+
 ### 📂 Açık Kaynak Çalışmalar · *Open-Source Research & Datasets*
 
 <table>
